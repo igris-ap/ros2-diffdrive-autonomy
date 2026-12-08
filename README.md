@@ -1,5 +1,7 @@
 # diffbot_ws: diff-drive autonomy stack (ROS 2 Humble, C++)
 
+[![CI](https://github.com/igris-ap/ros2-diffdrive-autonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/igris-ap/ros2-diffdrive-autonomy/actions/workflows/ci.yml)
+
 | Package | What it is |
 |---|---|
 | `diffbot_description` | URDF (xacro), Gazebo Classic world, launch, RViz config |
@@ -13,6 +15,7 @@ source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 colcon test && colcon test-result --verbose   # ~4 min: includes the end-to-end sim test
 colcon test --packages-select diffbot_navigation --ctest-args -E launch   # unit tests only, seconds
+# CI (GitHub Actions) builds and runs the unit tests on every push; the sim test is local-only.
 
 source install/setup.bash
 ros2 launch diffbot_description sim.launch.py              # Gazebo + RViz
@@ -206,3 +209,6 @@ Design notes:
   Ctrl-C in a terminal stops a launch cleanly; it's scripts that start `ros2 launch ... &`
   that leak, because non-interactive bash runs background jobs with SIGINT ignored.
   Stop those with `kill -TERM` (or start them with `setsid` and kill the process group).
+
+## License
+MIT, see [LICENSE](LICENSE).

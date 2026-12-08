@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base-jammy
+    steps:
+      - uses: actions/checkout@v4
+
+      # Build and test dependencies only. Exec deps (Gazebo, slam_toolbox, RViz) are skipped:
+      # they are only needed to run the sim, and the sim test is excluded below.
+      - name: Install dependencies
+        shell: bash
+        run: |
+          apt-get update
+          rosdep update --rosdistro humble
+          rosdep install --from-paths src --ignore-src -y --rosdistro humble \
+            --dependency-types buildtool --dependency-types build \
+            --dependency-types build_export --dependency-types test
+
+      - name: Build
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      # Unit tests only. test_navigation_launch needs Gazebo and ~4 min; run it locally.
+      - name: Test
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon test --ctest-args -E test_navigation_launch
+          colcon test-result --verbose
