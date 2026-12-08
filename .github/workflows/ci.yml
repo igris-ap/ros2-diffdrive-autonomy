@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-22.04
     container: ros:humble-ros-base-jammy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Build and test dependencies only. Exec deps (Gazebo, slam_toolbox, RViz) are skipped:
       # they are only needed to run the sim, and the sim test is excluded below.
