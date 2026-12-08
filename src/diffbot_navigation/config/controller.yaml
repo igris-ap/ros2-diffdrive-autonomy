@@ -1,0 +1,16 @@
+controller_node:
+  ros__parameters:
+    # Lookahead trade-off: smaller tracks tighter but oscillates on the grid-shaped A* path;
+    # larger is smoother but cuts corners by ~0.3 x lookahead on a 90 deg turn. Paths hug the
+    # 0.45 m inflation edge (~0.1 m spare beyond the robot radius), so keep this small.
+    lookahead: 0.3
+    speed: 0.25             # m/s
+    max_w: 1.0              # rad/s
+    goal_tolerance: 0.10    # m (position only; final heading is not controlled)
+    rotate_threshold: 1.047 # rad: turn in place if the lookahead point is > 60 deg off
+    slowdown_gain: 0.5
+    min_speed: 0.05
+    control_rate: 20.0      # Hz
+    max_pose_age: 0.5       # s: stop if the map->base_footprint pose is older than this
+    map_frame: map
+    base_frame: base_footprint

@@ -1,0 +1,7 @@
+# colcon outputs
+build/
+install/
+log/
+# Python
+__pycache__/
+*.pyc

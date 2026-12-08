@@ -1,0 +1,21 @@
+ekf_node:
+  ros__parameters:
+    # Must match the URDF.
+    wheel_radius: 0.05
+    wheel_separation: 0.34
+    left_wheel_joint: left_wheel_joint
+    right_wheel_joint: right_wheel_joint
+
+    # Process noise: how fast the filter believes v and w can change.
+    accel_std: 0.5          # m/s^2
+    angular_accel_std: 1.0  # rad/s^2
+
+    # Measurement noise (std devs). The ratio encoder_w_std / gyro_std decides how
+    # much heading comes from the gyro vs the wheels.
+    encoder_v_std: 0.02     # m/s
+    encoder_w_std: 0.1      # rad/s, inflated: slip makes encoder yaw rate unreliable
+    gyro_std: 0.005         # rad/s, sim gyro noise is 0.002 plus a small bias
+
+    odom_frame: odom
+    base_frame: base_footprint
+    publish_tf: true

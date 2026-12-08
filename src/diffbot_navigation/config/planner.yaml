@@ -1,0 +1,8 @@
+planner_node:
+  ros__parameters:
+    # Robot radius 0.35 m (rear chassis corner is 0.335 m from base_link) + 0.10 m margin.
+    inflation_radius: 0.45
+    occupied_threshold: 65     # same threshold map_saver uses for "occupied"
+    unknown_is_obstacle: true  # never plan through space the lidar hasn't seen
+    map_frame: map
+    base_frame: base_footprint
